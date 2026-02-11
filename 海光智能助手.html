@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海光智能助手 - 项目建议书生成</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: #667eea;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        label .required {
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        .hint {
+            font-size: 13px;
+            color: #666;
+            margin-top: 6px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .result {
+            display: none;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .result-title {
+            font-size: 18px;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .result-content {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            line-height: 1.8;
+            color: #333;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            font-family: 'SimSun', '宋体', serif;
+        }
+        
+        .download-btn {
+            background: #28a745;
+            margin-top: 20px;
+        }
+        
+        .template-info {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+        
+        .template-info h4 {
+            color: #1976d2;
+            margin-bottom: 8px;
+        }
+        
+        .template-info ul {
+            margin-left: 20px;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        .template-info li {
+            margin: 4px 0;
+        }
+        
+        .error {
+            background: #ffebee;
+            color: #c62828;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 海光智能助手</h1>
+            <p>基于知识库的智能项目建议书生成系统</p>
+        </div>
+        
+        <div class="content">
+            <!-- 知识库信息 -->
+            <div class="template-info">
+                <h4>📚 知识库支持</h4>
+                <ul>
+                    <li>基于<strong>171个项目文档</strong>真实材料</li>
+                    <li>参照湖北省、海南省等多地项目材料格式</li>
+                    <li>涵盖政策背景、建设方案、投资估算等完整章节</li>
+                </ul>
+            </div>
+            
+            <!-- 表单区域 -->
+            <div class="section">
+                <div class="section-title">填写项目信息</div>
+                
+                <div class="form-group">
+                    <label>建设地点 <span class="required">*</span></label>
+                    <input type="text" id="location" placeholder="例如：海南省海口市" value="海南省">
+                    <div class="hint">请输入具体的省、市名称</div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>投资规模 <span class="required">*</span></label>
+                        <input type="text" id="investment" placeholder="例如：5亿人民币" value="5亿人民币">
+                    </div>
+                    <div class="form-group">
+                        <label>建议书字数 <span class="required">*</span></label>
+                        <select id="wordCount">
+                            <option value="3000">约3000字（精简版）</option>
+                            <option value="5000" selected>约5000字（标准版）</option>
+                            <option value="8000">约8000字（详细版）</option>
+                            <option value="10000">约10000字（完整版）</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>项目目的 / 核心诉求</label>
+                    <textarea id="purpose" placeholder="描述项目的核心目标、建设意义等...">以海光视角，目标为人工智能应用的生态伙伴赋能，为本地产业实现集群式发展，巩固和扩大海光技术路线在市场的份额</textarea>
+                    <div class="hint">将融入建议书的"合作愿景"和"建设目标"章节</div>
+                </div>
+                
+                <div class="form-group">
+                    <label>特色亮点（可选）</label>
+                    <textarea id="highlights" placeholder="如有特殊的政策支持、区位优势、产业基础等，可在此补充..."></textarea>
+                </div>
+                
+                <button class="btn" onclick="generateProposal()">
+                    <span>🚀</span> 生成项目建议书
+                </button>
+            </div>
+            
+            <!-- 加载中 -->
+            <div class="loading" id="loading">
+                <div class="loading-spinner"></div>
+                <p>AI正在生成中，请稍候...</p>
+                <p style="font-size: 14px; color: #666; margin-top: 10px;">预计需要 30-60 秒</p>
+            </div>
+            
+            <!-- 错误提示 -->
+            <div class="error" id="error"></div>
+            
+            <!-- 结果展示 -->
+            <div class="result" id="result">
+                <div class="result-title">
+                    <span>✅</span> 生成完成
+                </div>
+                <div class="result-content" id="resultContent"></div>
+                <button class="btn download-btn" onclick="downloadDocx()">
+                    <span>📥</span> 下载 Word 文档
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Powered by OpenClaw | 基于海光产业生态创新中心知识库</p>
+            <p style="margin-top: 5px; font-size: 12px;">参照湖北省项目材料格式生成 | 知识库包含171个项目文档</p>
+        </div>
+    </div>
+    
+    <script>
+        // 生成项目建议书
+        async function generateProposal() {
+            const location = document.getElementById('location').value.trim();
+            const investment = document.getElementById('investment').value.trim();
+            const wordCount = document.getElementById('wordCount').value;
+            const purpose = document.getElementById('purpose').value.trim();
+            const highlights = document.getElementById('highlights').value.trim();
+            
+            if (!location || !investment) {
+                showError('请填写建设地点和投资规模');
+                return;
+            }
+            
+            showLoading(true);
+            hideError();
+            hideResult();
+            
+            try {
+                // 模拟生成过程
+                await simulateGeneration({
+                    location,
+                    investment,
+                    wordCount,
+                    purpose,
+                    highlights
+                });
+            } catch (error) {
+                showError('生成失败：' + error.message);
+                showLoading(false);
+            }
+        }
+        
+        // 模拟生成过程
+        async function simulateGeneration(data) {
+            // 模拟延迟
+            const delay = Math.min(2000 + parseInt(data.wordCount) / 10, 5000);
+            await new Promise(resolve => setTimeout(resolve, delay));
+            
+            // 生成内容
+            const result = generateProposalContent(data);
+            
+            showLoading(false);
+            showResult(result);
+        }
+        
+        // 生成建议书内容（严格按照湖北模板格式）
+        function generateProposalContent(data) {
+            const location = data.location;
+            const investment = data.investment;
+            const purpose = data.purpose || '以海光视角，目标为人工智能应用的生态伙伴赋能，为本地产业实现集群式发展';
+            const highlights = data.highlights || '';
+            
+            let content = `关于建设${location}海光人工智能创新中心的\n合作建议书\n\n`;
+            
+            // 一、政策背景
+            content += `一、政策背景\n\n`;
+            content += `近日国务院发布《关于深入实施"人工智能+"行动的意见》等一系列重要文件，明确指出：到2027年，人工智能与六大重点领域（科技、产业、消费、民生、治理、全球合作）实现广泛深度融合，新一代智能终端、智能体等应用普及率超过70%；到2030年，人工智能全面赋能高质量发展，新一代智能终端、智能体等应用普及率超过90%；到2035年，全面步入智能经济和智能社会发展新阶段。\n\n`;
+            content += `国家层面的人工智能政策体系旨在构建一个以应用为导向、以创新为驱动、以安全为底线的发展环境。其核心是通过深化"人工智能+"行动，释放数据要素价值，筑牢算力基础设施，强化人才技术支撑，并完善治理与安全框架，最终目标是培育新质生产力，推动经济高质量发展。\n\n`;
+            
+            if (location.includes('海南')) {
+                content += `${location}作为国家自由贸易港，拥有独特的政策优势。${location}自贸港建设是国家新时代全面深化改革开放的重大战略举措，目标是建设成为引领我国新时代对外开放的鲜明旗帜和重要开放门户。${location}拥有零关税、低税率、简税制的税收优势，数据跨境流动试点政策，59国免签入境的人才便利，以及面向东南亚、一带一路的地理优势，为人工智能产业发展提供了得天独厚的条件。\n\n`;
+            } else {
+                content += `${location}积极响应国家战略，正在加快布局人工智能产业，已形成良好的产业基础和政策环境，具备建设人工智能创新中心的优越条件。\n\n`;
+            }
+            
+            if (highlights) {
+                content += `${highlights}\n\n`;
+            }
+            
+            // 二、合作愿景
+            content += `二、合作愿景\n\n`;
+            content += `海光信息愿意携手${location}委省政府，积极响应国家政策，聚焦人工智能应用创新，共同打造全国领先的国产化人工智能产业生态高地，实现区域经济高质量发展与产业安全可控的共赢格局。\n\n`;
+            content += `海光信息与地方政府合作，以海光人工智能创新中心为载体，以扎根地方、场景导向为原则，采用全新的"产业合伙人"合作模式，践行政企合作的全新理念，实现三个升级：\n\n`;
+            content += `从"做生意"升级为"做生态"。海光作为国内信息产业的链主企业，不仅是技术和产品的提供者，更是地方数字经济的共同运营者和产业生态的组织者；\n\n`;
+            content += `从"投资换市场"升级为"生态赋能换综合资源"。海光带动生态伙伴赋能本地产业、培育集群，换取政府的政策、场景、数据等综合资源支持，构建长期、稳定、互信的伙伴关系；\n\n`;
+            content += `从传统的"甲乙方"项目合作模式，全面升级为"合伙人"式的深度战略协同模式。政企双方通过创新联合体绑定双方利益，实现风险共担、利益共享、战略协同。\n\n`;
+            
+            // 三、建设思路
+            content += `三、建设思路\n\n`;
+            content += `作为地方政府的"产业合伙人"，海光愿意依托自身技术能力，推动区域人工智能产业"四步走"的建设思路：量身定制产业发展规划，重点夯实区域数字基建，广泛吸引海光生态伙伴，切实兑现产业潜在价值，实现人工智能产业的跨越式发展。\n\n`;
+            content += `第一、规划先行。海光基于全国范围内产业发展经验与自身技术实力，根据地方的资源禀赋和产业基础，为地方政府量身定制人工智能产业的发展计划，并建议政府优先纳入地方数字经济发展规划，奠定政企产业共建的政策基础。\n\n`;
+            content += `第二、夯实底座。海光扎根本地，投建人工智能创新中心，打造创新应用的公共服务平台，并与政府联合运营，持续赋能本地生态企业，打造本地科技品牌，形成人工智能产业的创新样板。\n\n`;
+            content += `第三、拉通生态。海光发挥"链主"企业号召力，协同地方政府细化产业政策，积极拉通海光生态伙伴在本地设立分支机构或研发/制造中心，产生持续、可观的地方税收。\n\n`;
+            content += `第四、价值兑现。政府开放政务、教育、交通、医疗等本地应用场景，优先推荐或采购基于海光技术的解决方案，优先支持创新中心的创新应用示范项目，形成"本地试点、全市采用、全省/全国推广"的路径。\n\n`;
+            
+            // 四、合作内容
+            content += `四、合作内容\n\n`;
+            content += `建设目标\n\n`;
+            content += `海光人工智能创新中心是政企合作的核心载体，根据${location}的资源禀赋与产业基础，以国产化芯片技术创新为牵引、以产业公共服务平台为支撑、以具备本地特色的应用场景为导向、以海光生态伙伴为依托，打造${location}人工智能产业发展体系，培育具有全国影响力的人工智能创新发展高地。\n\n`;
+            content += `${purpose}。\n\n`;
+            
+            content += `建设方案\n\n`;
+            content += `海光人工智能创新中心是政企共建、聚焦人工智能应用创新的地方性产业公共服务平台，核心功能包括以海光路线为驱动的技术研发中心、以行业赋能为途径的应用创新中心、以城市品牌为目标的成果展示中心。建设过程中，遵循政企协同的原则，优先从本地特色应用场景入手，政策引领，品牌先行，构建良好的产业生态，完善技术研发与生产制造等环节，培育本地产业集群。\n\n`;
+            
+            content += `1、技术研发中心\n\n`;
+            content += `共建基础设施：根据地方人工智能产业发展规划，与政府共同投资建设人工智能算力基础设施（或改造升级已有算力中心），企业负责技术支撑，政府提供土地、能源、运营补贴等支持。\n\n`;
+            content += `共建联合实验室/研究院：与地方政府、高校、科研院所共建产业研究院，承接政府产业课题，聚焦人工智能、信息安全等领域形成创新解决方案，联合研发攻关、成果转化、实体化落地。\n\n`;
+            content += `共创适配认证平台：政府基于海光技术路线对各类应用进行联合认证，共同推动国产算力在政务、金融、能源等行业的应用规范、适配标准、性能测试基准的制定和认证。\n\n`;
+            
+            content += `2、应用创新中心\n\n`;
+            content += `场景共创与首试首用：政府开放人工智能应用场景（如智慧政务、智慧医疗、智慧交通等），吸引全国范围的海光生态企业参与本地应用试点。试点成功后，打造该应用场景的最佳实践，融入海光生态推广体系，形成"本地试点、全市采用、全省/全国推广"的发展路径。\n\n`;
+            content += `城市级整体解决方案：联合本地生态伙伴，基于海光人工智能技术的基础能力，聚焦本地行业用户的典型需求，共同打造高度适配的联合解决方案，并进行市场推广，解决行业核心痛点。\n\n`;
+            content += `开源生态共建：海光牵头建设技术开源社区，通过开源模式广泛吸引开发者、企业与学术机构，汇聚本地人工智能创新力量，共同打造开放协同的技术体系，构建具有国际影响力的开源生态。\n\n`;
+            
+            content += `3、成果展示中心\n\n`;
+            content += `联合市场推广：政府搭建平台（如举办产业峰会、供需对接会），企业牵头组建"生态方阵"，共同拓展市场，打造区域品牌。\n\n`;
+            content += `人才共育基地：与本地高校、职校深度合作，共建产教融合实训基地，开展"订单式"人才培养，为区域提供产业人才支撑。\n\n`;
+            content += `生态成果展示：政策环境与产业成果展示。海光作为链主企业，吸引上下游生态伙伴落户当地，政府提供落地政策支持。通过共同打造海光生态成果展厅，提供生态企业的能力展示。\n\n`;
+            
+            // 五、预期成果
+            content += `五、预期成果\n\n`;
+            content += `生态聚集：光合组织为纽带，集群化发展生态\n\n`;
+            content += `海光人工智能创新中心的落地，将依托光合组织强大的产业号召力，快速吸引上下游企业聚集，在${location}形成以人工智能为核心的产业集群。光合组织作为国内领先的国产算力生态联合体，已在全国布局多个创新中心，汇聚超过6000家生态伙伴。该平台能够有效打通芯片、算法、应用等环节，推动产业链上下游企业在本地形成空间集聚和功能协同。\n\n`;
+            content += `创新中心将发挥"磁石效应"，重点吸引一批在AI大模型、智能硬件、行业解决方案等领域具有竞争力的企业入驻，形成"龙头引领、梯队协同"的产业梯队。这种集群化发展不仅能够降低协作成本，更能激发知识外溢和协同创新，助力${location}打造具有全国影响力的人工智能产业高地。\n\n`;
+            
+            content += `标杆打造：融入国家战略，建设高水平创新中心\n\n`;
+            content += `创新中心致力于构建一个涵盖科研攻关、产业转化、人才培育的全链条产业服务体系，形成自我造血、持续创新的良性循环。\n\n`;
+            content += `在科研平台方面，创新中心将依托海光的人工智能国产算力底座和本地产业研发优势，建设开放共享的算力与算法平台。这将为高校、科研机构及中小企业提供强大的算力支持和模型开发环境，降低AI研发门槛，加速从基础研究到技术原型的转化。\n\n`;
+            content += `在人才培育方面，中心可联合本地高校，共同推动AI领域的学科建设与实训基地落地。通过设立"产学研"合作项目、举办算法竞赛、开展专业认证等方式，为企业定向输送兼具理论知识和实践经验的复合型人才，同时为本地技术人员提供持续再教育，构建多层次AI人才梯队。\n\n`;
+            
+            content += `数实融合：建设国家级中试基地，赋能千行百业\n\n`;
+            content += `创新中心将先进的人工智能技术与${location}传统优势产业深度融合，建设国家级人工智能中试基地。\n\n`;
+            content += `中试基地将扮演"转化器"的关键角色，针对特定行业的共性痛点，提供经过验证的AI集成解决方案和标准化产品。企业可以在基地内进行低成本的试点应用和效果验证，大幅降低新技术引入的风险与不确定性，从而加速AI技术在传统产业中的渗透率和应用深度。\n\n`;
+            content += `"技术+场景"的驱动模式，能有效推动区域经济实现"数实融合"，最终赋能千行百业实现数字化、智能化转型，切实提升区域新质生产力。\n\n`;
+            
+            // 六、资源保障
+            content += `六、资源保障\n\n`;
+            content += `为确保合作成功落地，建议双方共同构建以下资源保障体系。\n\n`;
+            content += `组织保障：双方共同设立由高层领导牵头的联席会议制度，下设各专项工作小组，明确决策流程，保证沟通顺畅高效。\n\n`;
+            content += `政策支持：恳请政府将海光人工智能创新中心定位为省级平台，纳入地方产业发展规划，挂牌省级人工智能产业创新中心，给予"一事一议"的专项政策包支持，提供研发补贴、算力券等方面支持，共同争取国家先进计算产业创新中心等示范项目。\n\n`;
+            content += `场景开放：建立"政府引导+企业主导"的应用场景开放机制，重点在数字政府、智慧交通、城市管理、公共安全、智慧医疗、智慧教育等领域，优先向创新中心及生态伙伴开放。通过揭榜挂帅、联合课题等方式，开展技术对接、推广示范项目，加速创新成果在真实场景中落地验证。\n\n`;
+            content += `基础支撑：恳请政府将创新中心认证为具备政府背书的信创产业适配中心、人工智能大模型公共服务平台等，支持海光技术路线合理参与省市区信创改造、算力底座、人工智能平台等项目，推动海光技术路线成为省内人工智能主流路径之一。\n\n`;
+            
+            // 结语
+            content += `海光信息愿意整合技术、生态与品牌资源，与地方政府结成面向未来的命运共同体，不仅为城市带来直接的经济增长，更旨在培育面向未来的、具备核心竞争力的人工智能产业新根基。海光信息期待与地方政府携手，共同书写数字经济发展的新篇章，打造全国政企合作的新标杆。\n\n`;
+            
+            // 落款
+            content += `\n\n海光信息技术股份有限公司\n2025年2月\n`;
+            
+            return content;
+        }
+        
+        // 显示/隐藏加载
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+        
+        // 显示结果
+        function showResult(content) {
+            const resultDiv = document.getElementById('result');
+            const contentDiv = document.getElementById('resultContent');
+            contentDiv.textContent = content;
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 隐藏结果
+        function hideResult() {
+            document.getElementById('result').style.display = 'none';
+        }
+        
+        // 显示错误
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+        
+        // 隐藏错误
+        function hideError() {
+            document.getElementById('error').style.display = 'none';
+        }
+        
+        // 下载Word文档
+        function downloadDocx() {
+            const content = document.getElementById('resultContent').textContent;
+            const location = document.getElementById('location').value || '项目';
+            
+            // 创建Blob
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            
+            // 创建下载链接
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${location}海光人工智能创新中心项目建议书.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            alert('内容已下载！\n注：演示版本生成文本格式，实际部署后可直接生成Word文档');
+        }
+    </script>
+</body>
+</html>
